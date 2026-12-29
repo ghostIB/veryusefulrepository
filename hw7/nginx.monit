@@ -1,0 +1,12 @@
+set daemon 10
+
+set httpd port 2812
+    use address localhost
+    allow localhost
+    allow admin:monit
+
+check process nginx with pidfile /run/nginx.pid
+    start program = "/bin/systemctl start nginx"
+    stop program  = "/bin/systemctl stop nginx"
+    if failed host 127.0.0.1 port 80 protocol http then restart
+    if 7 restarts within 7 cycles then unmonitor
