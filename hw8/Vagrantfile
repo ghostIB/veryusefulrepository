@@ -1,0 +1,15 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "utm/ubuntu-24.04"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.network "public_network"
+  # the UTM provider only forwards ports, so this is how the Mac reaches nginx
+  config.vm.network "forwarded_port", guest: 82, host: 8082
+
+  config.vm.provision "shell", inline: <<-SHELL
+    apt-get update
+    apt-get install -y nginx
+    sed -i 's/80 default_server/82 default_server/' /etc/nginx/sites-available/default
+    systemctl restart nginx
+  SHELL
+end
