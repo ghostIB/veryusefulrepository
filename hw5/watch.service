@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch ~/watch for new files
+
+[Service]
+ExecStart=/bin/bash %h/watch.sh
+Restart=always
+
+[Install]
+WantedBy=default.target
